@@ -4,12 +4,12 @@
   "license": "MIT",
   "private": true,
   "engines": {
-    "node": "24.x"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "node db/migrate.mjs --optional && next build",
+    "start": "node db/migrate.mjs --optional && next start",
     "db:start": "docker compose up -d --wait db && node db/migrate.mjs",
     "db:stop": "docker compose down",
     "db:reset": "docker compose down -v && docker compose up -d --wait db && node db/migrate.mjs",
